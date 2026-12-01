@@ -45,6 +45,7 @@ ALLOWED_HOSTS = []
 INSTALLED_APPS = [
     "cloudinary",
     "cloudinary_storage",
+    "daphne",
     'django.contrib.admin',
     'django.contrib.auth',
     'django.contrib.contenttypes',
@@ -64,6 +65,10 @@ INSTALLED_APPS = [
     "accounts",
     'drf_spectacular',
     "admin_client",
+    "python_websocket",
+    "channels",
+    "websocket",
+   
     
     
     
@@ -110,6 +115,7 @@ TEMPLATES = [
 ]
 
 WSGI_APPLICATION = 'config.wsgi.application'
+ASGI_APPLICATION = "config.asgi.application"
 
 
 # Database
@@ -203,4 +209,10 @@ SPECTACULAR_SETTINGS = {
     'SECURITY': [
         {'BearerAuth': []}
     ],
+}
+
+CHANNEL_LAYERS = {
+    "default": {
+        "BACKEND": "channels.layers.InMemoryChannelLayer",
+    },
 }

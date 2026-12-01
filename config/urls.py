@@ -33,8 +33,6 @@ urlpatterns = [
     path('api/',include("rbca.urls")),
     path('api/',include("accounts.urls")),
     path('api/',include("admin_client.urls")),
-    path('api/schema/', SpectacularAPIView.as_view(), name='schema'),
-    path('api/docs/',SpectacularSwaggerView.as_view(url_name='schema'),name='swagger-ui'),
-   
+    path("api/", include("websocket.urls")),
 
 ]

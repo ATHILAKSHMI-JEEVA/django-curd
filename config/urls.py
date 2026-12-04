@@ -22,6 +22,7 @@ from drf_spectacular.views import (
 )
 
 urlpatterns = [
+    path("api/", include("websocket.urls")),
     path("api/rbca-dy/", include("rbca_dy.urls")),
     path('api/', include("users.urls")),
     path('api/', include("Admin.urls")),
